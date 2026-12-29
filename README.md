@@ -4,6 +4,9 @@ Together We Grow. Together We Rise.
 
 Pakistan Rise is a website for Pakistanis to do real business with each other: find investment, buy local products, order home-cooked food, and hire or offer skills. It runs on Python Flask with a SQLite database.
 
+Live site: https://habibacodex7.pythonanywhere.com
+Source: https://github.com/habiba-codex/pakistan-rise
+
 ## Run it locally
 
 You need Python 3.10 or newer.
@@ -70,16 +73,14 @@ After expressing investment interest, a banner links to `dashboard.html?panel=re
 - `*.html` — pages
 - `css/styles.css` — styles
 - `assets/images/` — local images used by listings and pages
-- `requirements.txt`, `.env.example`, `.gitignore`, `render.yaml` (Render deploy config)
+- `requirements.txt`, `.env.example`, `.gitignore`, `wsgi.py`, `render.yaml`
 
 Passwords are hashed, sessions expire, and cook home addresses are not shown publicly.
 
-## Live deploy (Render)
+## Live deploy
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/habiba-codex/pakistan-rise)
+The live site runs on PythonAnywhere (Beginner plan) using `wsgi.py` as the WSGI entry point. The WSGI file loads `.env`, creates the SQLite tables on startup, and creates the first admin from `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` when `DISABLE_SEED=1`. Free Beginner web apps expire after one month and are renewed from the PythonAnywhere Web tab.
 
-`render.yaml` is set up for a Render Web Service: it installs `requirements.txt`, starts `python backend/app.py`, and checks `/api/health`. Set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` in Render's environment variables before the first start.
-
-Note: Render's free plan uses an ephemeral filesystem, so the SQLite database resets when the instance restarts or redeploys. For permanent data, attach a Render Disk and set `DATABASE_PATH` to a path inside it (for example `/var/data/pakistan_rise.db`), or move to Postgres.
+`render.yaml` is also included if you want to deploy the same Flask app on Render. On Render's free plan the filesystem is ephemeral, so the SQLite database resets on restart; attach a persistent disk and set `DATABASE_PATH` inside it for permanent data.
 
 Quotes from Quaid-e-Azam on the site are taken from recorded speeches and given with their context.
