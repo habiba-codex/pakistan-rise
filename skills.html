@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Exchange | Pakistan Rise</title>
+  <meta name="description" content="A Pakistani freelancing marketplace where students and professionals offer skills and earn with dignity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero" style="background: linear-gradient(135deg, #123c5a 0%, #1a5276 55%, #1f6a8f 100%);">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Skill Exchange</div>
+      <h1><i class="fa-solid fa-laptop-code" style="color:#b9dcf0; margin-right:10px;"></i>Skill Exchange</h1>
+      <p>A professional marketplace for Pakistani talent. Students and professionals can offer services, build reputations, and earn &mdash; while businesses find the skills they need.</p>
+      <div class="hero-quote">
+        <p>"Without education it is complete darkness and with education it is light. Education is a matter of life and death to our nation."</p>
+        <div class="attr">&mdash; Quaid-e-Azam Muhammad Ali Jinnah, address to the students of Islamia College, Peshawar, 12 April 1948</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="field" style="min-width:240px;">
+            <label for="skillSearch">Search services</label>
+            <input type="text" id="skillSearch" placeholder="Logo, website, writing...">
+          </div>
+          <div class="field" style="max-width:210px;">
+            <label for="skillCategory">Category</label>
+            <select id="skillCategory">
+              <option value="all">All categories</option>
+              <option>Graphic Design</option>
+              <option>Web Development</option>
+              <option>Video Editing</option>
+              <option>Content Writing</option>
+              <option>Digital Marketing</option>
+              <option>Translation</option>
+              <option>Photography</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:200px;">
+            <label for="skillSort">Sort by</label>
+            <select id="skillSort">
+              <option value="rating">Top rated</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-primary" id="btnOfferSkill"><i class="fa-solid fa-plus"></i> Offer a Service</button>
+        </div>
+      </div>
+
+      <div id="skillResultsInfo" class="text-muted" style="margin-bottom:18px; font-size:.92rem;"></div>
+      <div class="cards-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- OFFER SERVICE MODAL -->
+  <div class="modal-overlay" id="skillModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Offer a Service</h2>
+          <p>List your skill and start receiving requests from clients.</p>
+        </div>
+        <button class="modal-close" data-close-modal="skillModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="skillFormError"></div>
+        <form id="skillForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="skTitle">Service title *</label>
+              <input type="text" id="skTitle" required placeholder="e.g., I will design a professional logo for your business">
+            </div>
+            <div class="field">
+              <label for="skCategory">Category *</label>
+              <select id="skCategory" required>
+                <option value="">Select category</option>
+                <option>Graphic Design</option><option>Web Development</option><option>Video Editing</option><option>Content Writing</option><option>Digital Marketing</option><option>Translation</option><option>Photography</option><option>Programming</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="skCity">City *</label>
+              <input type="text" id="skCity" required placeholder="e.g., Islamabad">
+            </div>
+            <div class="field">
+              <label for="skPrice">Starting price (PKR) *</label>
+              <input type="number" id="skPrice" required min="500" step="100">
+            </div>
+            <div class="field">
+              <label for="skDelivery">Delivery time *</label>
+              <input type="text" id="skDelivery" required placeholder="e.g., 3 days">
+            </div>
+            <div class="field full">
+              <label for="skImage">Cover image URL (optional)</label>
+              <input type="url" id="skImage" placeholder="https://...">
+            </div>
+            <div class="field full">
+              <label for="skDesc">Description *</label>
+              <textarea id="skDesc" required placeholder="Describe what you offer, your experience, and what the client will receive."></textarea>
+            </div>
+            <div class="field full">
+              <label for="skIncludes">What's included (one per line) *</label>
+              <textarea id="skIncludes" required placeholder="e.g.&#10;2 concepts&#10;2 revisions&#10;Source files"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="skillModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish Service</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE DETAIL MODAL -->
+  <div class="modal-overlay" id="skillDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="sdTitle">Service</h2>
+          <p id="sdMeta" class="text-muted"></p>
+        </div>
+        <button class="modal-close" data-close-modal="skillDetailModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="sdBody"></div>
+    </div>
+  </div>
+
+  <!-- REQUEST MODAL -->
+  <div class="modal-overlay" id="requestModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Request This Service</h2>
+          <p id="reqServiceName" class="text-muted"></p>
+        </div>
+        <button class="modal-close" data-close-modal="requestModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="reqError"></div>
+        <form id="requestForm">
+          <input type="hidden" id="reqSkillId">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="reqBudget">Your budget (PKR) *</label>
+            <input type="number" id="reqBudget" required min="100" step="100">
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label for="reqMessage">Describe what you need *</label>
+            <textarea id="reqMessage" required placeholder="Tell the seller about your project, timeline, and requirements..."></textarea>
+          </div>
+          <div class="form-note"><i class="fa-solid fa-circle-info"></i> This sends a service request to the seller's dashboard. Payment and final terms are agreed between you and the seller directly (demo platform).</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="requestModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/skills.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment Centre | Pakistan Rise</title>
+  <meta name="description" content="Connect Pakistani investors with entrepreneurs and small businesses seeking support. Invest in Pakistan's future.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Investment Centre</div>
+      <h1><i class="fa-solid fa-hand-holding-dollar" style="color:var(--gold-light); margin-right:10px;"></i>Investment Centre</h1>
+      <p>Connect capital with courage. Discover Pakistani entrepreneurs and small businesses ready to grow &mdash; or share your own business idea and find people who believe in it.</p>
+      <div class="hero-quote">
+        <p>"Nature has given you everything. You have got unlimited resources. The foundations of our state have been laid and it is now for you to build and build as quickly and as well as you can. So go ahead and I wish you God speed."</p>
+        <div class="attr">&mdash; Quaid-e-Azam Muhammad Ali Jinnah, Message to the Nation, 14 August 1948</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="inline-alert success" id="interestSuccessBanner" style="margin-bottom:20px;display:none;"></div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="field" style="min-width:260px;">
+            <label for="invSearch">Search businesses</label>
+            <input type="text" id="invSearch" placeholder="Search by name, city, or keyword...">
+          </div>
+          <div class="field" style="max-width:220px;">
+            <label for="invCategory">Category</label>
+            <select id="invCategory">
+              <option value="all">All categories</option>
+              <option value="Handicrafts">Handicrafts</option>
+              <option value="Agri-Tech">Agri-Tech</option>
+              <option value="Food & Beverage">Food & Beverage</option>
+              <option value="Sustainability">Sustainability</option>
+              <option value="Technology">Technology</option>
+              <option value="Retail">Retail</option>
+              <option value="Services">Services</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:220px;">
+            <label for="invSort">Sort by</label>
+            <select id="invSort">
+              <option value="newest">Newest first</option>
+              <option value="funding">Most funded</option>
+              <option value="goal">Highest goal</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-primary" id="btnPostBusiness"><i class="fa-solid fa-plus"></i> Post a Business / Idea</button>
+        </div>
+      </div>
+
+      <div id="invResultsInfo" class="text-muted" style="margin-bottom:18px; font-size:.92rem;"></div>
+      <div class="cards-grid" id="businessGrid"></div>
+
+      <div class="disclaimer">
+        <strong><i class="fa-solid fa-circle-info"></i> Important disclaimer:</strong> Pakistan Rise is a connection platform that helps investors and entrepreneurs discover each other. It does not provide financial, legal, or investment advice, does not guarantee funding, and does not guarantee any return on investment. All investment decisions and agreements are made directly between the parties involved. Please conduct your own due diligence.
+      </div>
+    </div>
+  </section>
+
+  <!-- POST BUSINESS MODAL -->
+  <div class="modal-overlay" id="businessModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Post a Business or Idea</h2>
+          <p>Share your business with potential investors across Pakistan.</p>
+        </div>
+        <button class="modal-close" data-close-modal="businessModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="bizFormError"></div>
+        <form id="businessForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="bizName">Business / idea name *</label>
+              <input type="text" id="bizName" required placeholder="e.g., Noor Handicrafts">
+            </div>
+            <div class="field">
+              <label for="bizCategory">Category *</label>
+              <select id="bizCategory" required>
+                <option value="">Select a category</option>
+                <option>Handicrafts</option>
+                <option>Agri-Tech</option>
+                <option>Food & Beverage</option>
+                <option>Technology</option>
+                <option>Retail</option>
+                <option>Sustainability</option>
+                <option>Services</option>
+                <option>Education</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bizCity">City *</label>
+              <input type="text" id="bizCity" required placeholder="e.g., Lahore">
+            </div>
+            <div class="field">
+              <label for="bizGoal">Funding goal (PKR) *</label>
+              <input type="number" id="bizGoal" required min="10000" step="1000" placeholder="e.g., 1500000">
+            </div>
+            <div class="field">
+              <label for="bizMin">Minimum investment (PKR)</label>
+              <input type="number" id="bizMin" min="1000" step="1000" placeholder="e.g., 25000">
+            </div>
+            <div class="field full">
+              <label for="bizImage">Image URL</label>
+              <input type="url" id="bizImage" placeholder="https://... (optional)">
+              <div class="field-hint">Use a photo of your business, product, or workspace. A placeholder will be used if left empty.</div>
+            </div>
+            <div class="field full">
+              <label for="bizSummary">Short summary *</label>
+              <input type="text" id="bizSummary" required maxlength="140" placeholder="One line describing your business (max 140 chars)">
+            </div>
+            <div class="field full">
+              <label for="bizDesc">Business description *</label>
+              <textarea id="bizDesc" required placeholder="Describe your business or idea, the problem it solves, and your progress so far."></textarea>
+            </div>
+            <div class="field full">
+              <label for="bizUse">How will the investment be used? *</label>
+              <textarea id="bizUse" required placeholder="e.g., 50% equipment, 30% raw materials, 20% marketing"></textarea>
+            </div>
+          </div>
+          <div class="form-note"><i class="fa-solid fa-shield-halved"></i> By posting, you confirm the information is accurate. Pakistan Rise connects interested parties but does not guarantee funding or returns.</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="businessModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish Business</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTEREST MODAL -->
+  <div class="modal-overlay" id="interestModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Express Interest</h2>
+          <p id="interestBizName" class="text-muted"></p>
+        </div>
+        <button class="modal-close" data-close-modal="interestModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="interestError"></div>
+        <form id="interestForm">
+          <input type="hidden" id="interestBizId">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="interestAmount">Indicative amount (PKR) *</label>
+            <input type="number" id="interestAmount" required min="1000" step="1000" placeholder="e.g., 100000">
+            <div class="field-hint">This is a non-binding expression of interest, not a payment.</div>
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label for="interestMsg">Message to the owner *</label>
+            <textarea id="interestMsg" required placeholder="Introduce yourself and share why you're interested..."></textarea>
+          </div>
+          <div class="form-note"><i class="fa-solid fa-circle-info"></i> No money is transferred through Pakistan Rise. The business owner will see your interest in their dashboard.</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="interestModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send Interest</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-overlay" id="bizDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="detailBizName">Business Details</h2>
+          <p id="detailBizMeta" class="text-muted"></p>
+        </div>
+        <button class="modal-close" data-close-modal="bizDetailModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="bizDetailBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/investment.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Kitchen | Pakistan Rise</title>
+  <meta name="description" content="Discover homemade food from talented home cooks in your neighbourhood across Pakistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero" style="background: linear-gradient(135deg, #5a3a1e 0%, #7a4a28 55%, #a0612f 100%);">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Live Kitchen</div>
+      <h1><i class="fa-solid fa-utensils" style="color:#f2d9a6; margin-right:10px;"></i>Live Kitchen</h1>
+      <p>Homemade food from the heart of Pakistani homes. Discover talented home cooks in your neighbourhood and enjoy fresh, authentic meals made with care.</p>
+      <div class="hero-quote">
+        <p>"We are now all Pakistanis &mdash; not Baluchis, Pathans, Sindhis, Bengalis, Punjabis and so on &mdash; and as Pakistanis we must feel, behave and act, and we should be proud to be known as Pakistanis and nothing else."</p>
+        <div class="attr">&mdash; Quaid-e-Azam Muhammad Ali Jinnah, address to the people of Quetta, 15 June 1948</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="field" style="min-width:220px;">
+            <label for="foodSearch">Search food</label>
+            <input type="text" id="foodSearch" placeholder="Biryani, karahi, paratha...">
+          </div>
+          <div class="field" style="max-width:200px;">
+            <label for="foodArea">Neighbourhood / City</label>
+            <select id="foodArea">
+              <option value="all">All areas</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:180px;">
+            <label for="foodCategory">Category</label>
+            <select id="foodCategory">
+              <option value="all">All categories</option>
+              <option>Rice</option><option>Curry</option><option>BBQ</option><option>Breakfast</option><option>Snacks</option><option>Homestyle</option><option>Dessert</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-primary" id="btnBecomeCook"><i class="fa-solid fa-fire-burner"></i> Become a Home Cook</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap;">
+        <span class="tag"><i class="fa-solid fa-shield-heart"></i> Neighbourhood-based</span>
+        <span class="tag"><i class="fa-solid fa-house"></i> Homemade with care</span>
+        <span class="tag"><i class="fa-solid fa-location-dot"></i> Exact address shared privately after order</span>
+      </div>
+
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
+        <span class="section-kicker">Fresh from local kitchens</span>
+        <h2 style="margin-bottom:6px;">Homemade Food Near You</h2>
+        <p>Browse dishes from home cooks in your community. Support local talent and enjoy real Pakistani flavours.</p>
+      </div>
+
+      <div id="foodResultsInfo" class="text-muted" style="margin-bottom:18px; font-size:.92rem;"></div>
+      <div class="cards-grid" id="foodGrid"></div>
+
+      <div class="divider" style="margin:44px 0;"></div>
+
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
+        <span class="section-kicker">Our home cooks</span>
+        <h2 style="margin-bottom:6px;">Meet the Cooks</h2>
+        <p>Talented Pakistanis sharing their cooking with their neighbourhood.</p>
+      </div>
+      <div class="cards-grid" id="cookGrid"></div>
+    </div>
+  </section>
+
+  <!-- BECOME A COOK MODAL -->
+  <div class="modal-overlay" id="cookModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Register as a Home Cook</h2>
+          <p>Share your cooking with your neighbourhood and earn from your passion.</p>
+        </div>
+        <button class="modal-close" data-close-modal="cookModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="cookFormError"></div>
+        <form id="cookForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="cookKitchen">Kitchen name *</label>
+              <input type="text" id="cookKitchen" required placeholder="e.g., Ayesha's Lahori Kitchen">
+            </div>
+            <div class="field">
+              <label for="cookCity">City *</label>
+              <input type="text" id="cookCity" required placeholder="e.g., Lahore">
+            </div>
+            <div class="field">
+              <label for="cookNeighbourhood">Neighbourhood / area *</label>
+              <input type="text" id="cookNeighbourhood" required placeholder="e.g., Johar Town">
+            </div>
+            <div class="field full">
+              <label for="cookImage">Kitchen/food photo URL (optional)</label>
+              <input type="url" id="cookImage" placeholder="https://...">
+            </div>
+            <div class="field full">
+              <label for="cookBio">About your cooking *</label>
+              <textarea id="cookBio" required placeholder="What do you love to cook? What makes your food special?"></textarea>
+            </div>
+            <div class="field full">
+              <label for="cookPickup">Pickup / delivery info *</label>
+              <input type="text" id="cookPickup" required placeholder="e.g., Pickup in Johar Town; delivery nearby.">
+              <div class="field-hint">Do not share your exact home address publicly. Exact details can be shared privately after an order.</div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="cookModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Register Kitchen</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD FOOD MODAL -->
+  <div class="modal-overlay" id="foodModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Add a Food Item</h2>
+          <p>List a dish from your kitchen.</p>
+        </div>
+        <button class="modal-close" data-close-modal="foodModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="foodFormError"></div>
+        <form id="foodForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="foodName">Dish name *</label>
+              <input type="text" id="foodName" required placeholder="e.g., Chicken Biryani (Single)">
+            </div>
+            <div class="field">
+              <label for="foodCat">Category *</label>
+              <select id="foodCat" required><option value="">Select</option><option>Rice</option><option>Curry</option><option>BBQ</option><option>Breakfast</option><option>Snacks</option><option>Homestyle</option><option>Dessert</option></select>
+            </div>
+            <div class="field">
+              <label for="foodPrice">Price (PKR) *</label>
+              <input type="number" id="foodPrice" required min="50" step="10">
+            </div>
+            <div class="field">
+              <label for="foodServes">Serves</label>
+              <input type="text" id="foodServes" placeholder="e.g., 1 person">
+            </div>
+            <div class="field">
+              <label for="foodAvail">Availability</label>
+              <select id="foodAvail"><option value="true">Available today</option><option value="false">Not available</option></select>
+            </div>
+            <div class="field full">
+              <label for="foodImage">Food photo URL (optional)</label>
+              <input type="url" id="foodImage" placeholder="https://...">
+            </div>
+            <div class="field full">
+              <label for="foodDesc">Description *</label>
+              <textarea id="foodDesc" required placeholder="Describe the dish, portion, and what's included."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="foodModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Dish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER FOOD MODAL -->
+  <div class="modal-overlay" id="foodOrderModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Place Food Order</h2>
+          <p id="foodOrderDish" class="text-muted"></p>
+        </div>
+        <button class="modal-close" data-close-modal="foodOrderModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="foodOrderError"></div>
+        <form id="foodOrderForm">
+          <input type="hidden" id="foodOrderId">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="foodOrderQty">Quantity *</label>
+            <input type="number" id="foodOrderQty" min="1" value="1" required>
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="foodOrderFulfil">Fulfilment *</label>
+            <select id="foodOrderFulfil"><option value="Pickup">Pickup</option><option value="Delivery">Delivery (if available)</option></select>
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label for="foodOrderNote">Note for the cook (optional)</label>
+            <textarea id="foodOrderNote" placeholder="Any preference, spice level, or pickup time..." style="min-height:90px;"></textarea>
+          </div>
+          <div class="form-note"><i class="fa-solid fa-location-dot"></i> For your safety, exact home addresses are not shown publicly. The cook will confirm pickup/delivery details after your order is placed.</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="foodOrderModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/kitchen.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pakistan Marketplace | Pakistan Rise</title>
+  <meta name="description" content="Buy and sell products made by Pakistani artisans, small businesses, and local sellers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Pakistan Marketplace</div>
+      <h1><i class="fa-solid fa-store" style="color:var(--gold-light); margin-right:10px;"></i>Pakistan Marketplace</h1>
+      <p>A place for Pakistani makers, artisans, and small businesses to reach customers directly. Every purchase supports a local dream.</p>
+      <div class="hero-quote">
+        <p>"Now, if we want to make this great state of Pakistan happy and prosperous we should wholly and solely concentrate on the well-being of the people, and especially of the masses and the poor."</p>
+        <div class="attr">&mdash; Quaid-e-Azam Muhammad Ali Jinnah, Presidential Address to the Constituent Assembly, 11 August 1947</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="inline-alert success" id="orderSuccessBanner" style="margin-bottom:20px;display:none;"></div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="field" style="min-width:240px;">
+            <label for="mktSearch">Search products</label>
+            <input type="text" id="mktSearch" placeholder="Search products, sellers, cities...">
+          </div>
+          <div class="field" style="max-width:200px;">
+            <label for="mktCategory">Category</label>
+            <select id="mktCategory">
+              <option value="all">All categories</option>
+              <option>Handicrafts</option>
+              <option>Clothing</option>
+              <option>Leather Goods</option>
+              <option>Footwear</option>
+              <option>Sports</option>
+              <option>Food</option>
+              <option>Home Decor</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:200px;">
+            <label for="mktSort">Sort by</label>
+            <select id="mktSort">
+              <option value="newest">Newest</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-outline" id="btnViewCart"><i class="fa-solid fa-cart-shopping"></i> Cart (<span id="cartCount">0</span>)</button>
+          <button class="btn btn-primary" id="btnSellProduct"><i class="fa-solid fa-plus"></i> Sell a Product</button>
+        </div>
+      </div>
+
+      <div id="mktResultsInfo" class="text-muted" style="margin-bottom:18px; font-size:.92rem;"></div>
+      <div class="cards-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- SELL PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>List a Product</h2>
+          <p>Share your product with customers across Pakistan.</p>
+        </div>
+        <button class="modal-close" data-close-modal="productModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="prodFormError"></div>
+        <form id="productForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="prodName">Product name *</label>
+              <input type="text" id="prodName" required placeholder="e.g., Hand-Stitched Leather Wallet">
+            </div>
+            <div class="field">
+              <label for="prodCategory">Category *</label>
+              <select id="prodCategory" required>
+                <option value="">Select category</option>
+                <option>Handicrafts</option><option>Clothing</option><option>Leather Goods</option><option>Footwear</option><option>Sports</option><option>Food</option><option>Home Decor</option><option>Beauty</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prodCity">City *</label>
+              <input type="text" id="prodCity" required placeholder="e.g., Sialkot">
+            </div>
+            <div class="field">
+              <label for="prodPrice">Price (PKR) *</label>
+              <input type="number" id="prodPrice" required min="50" step="10" placeholder="e.g., 2800">
+            </div>
+            <div class="field">
+              <label for="prodStock">Available quantity *</label>
+              <input type="number" id="prodStock" required min="1" step="1" placeholder="e.g., 10">
+            </div>
+            <div class="field full">
+              <label for="prodImage">Product image URL</label>
+              <input type="url" id="prodImage" placeholder="https://... (optional)">
+            </div>
+            <div class="field full">
+              <label for="prodDesc">Description *</label>
+              <textarea id="prodDesc" required placeholder="Describe your product, materials, size, and what makes it special."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="productModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="pdName">Product</h2>
+          <p id="pdMeta" class="text-muted"></p>
+        </div>
+        <button class="modal-close" data-close-modal="productDetailModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="pdBody"></div>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Your Cart</h2>
+          <p>Review your items before placing your order.</p>
+        </div>
+        <button class="modal-close" data-close-modal="cartModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Checkout</h2>
+          <p>Confirm your details and place your order.</p>
+        </div>
+        <button class="modal-close" data-close-modal="checkoutModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-alert error" id="checkoutError"></div>
+        <div id="checkoutSummary" style="margin-bottom:18px;"></div>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="chkName">Full name *</label>
+              <input type="text" id="chkName" required>
+            </div>
+            <div class="field">
+              <label for="chkPhone">Phone number *</label>
+              <input type="tel" id="chkPhone" required placeholder="03xx-xxxxxxx">
+            </div>
+            <div class="field full">
+              <label for="chkAddress">Delivery address *</label>
+              <textarea id="chkAddress" required placeholder="House/street, area, city"></textarea>
+            </div>
+            <div class="field">
+              <label for="chkPayment">Payment method *</label>
+              <select id="chkPayment">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Bank Transfer">Bank Transfer (arrange with seller)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="chkNote">Order note (optional)</label>
+              <input type="text" id="chkNote" placeholder="Any instructions for the seller">
+            </div>
+          </div>
+          <div class="form-note"><i class="fa-solid fa-circle-info"></i> <strong>Order &amp; payment:</strong> Your order is saved in the Pakistan Rise database. Payment is arranged directly (Cash on Delivery or Bank Transfer) between you and the seller.</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Back</button>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/marketplace.js"></script>
+</body>
+</html>
+
+
+

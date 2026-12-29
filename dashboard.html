@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Pakistan Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero" style="padding:40px 0 36px;">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Dashboard</div>
+      <h1 style="font-size:clamp(1.8rem,3.5vw,2.6rem);">My Dashboard</h1>
+      <p>Manage your profile, listings, orders, and activity across Pakistan Rise.</p>
+    </div>
+  </section>
+
+  <section class="section-pad" style="padding-top:40px;">
+    <div class="container">
+      <div class="dashboard-layout">
+        <aside class="dash-sidebar">
+          <div class="dash-user">
+            <div class="dash-avatar" id="dashAvatar">U</div>
+            <h3 id="dashName">User</h3>
+            <p id="dashEmail">Signed in</p>
+            <div id="dashRoles" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
+          </div>
+          <ul class="dash-nav" id="dashNav">
+            <li><button class="active" data-panel="overview"><i class="fa-solid fa-gauge"></i> Overview</button></li>
+            <li><button data-panel="profile"><i class="fa-solid fa-user"></i> My Profile</button></li>
+            <li><button data-panel="businesses"><i class="fa-solid fa-hand-holding-dollar"></i> My Businesses <span class="count" id="countBiz">0</span></button></li>
+            <li><button data-panel="products"><i class="fa-solid fa-store"></i> My Products <span class="count" id="countProd">0</span></button></li>
+            <li><button data-panel="orders"><i class="fa-solid fa-bag-shopping"></i> My Orders & Tracking <span class="count" id="countOrd">0</span></button></li>
+            <li><button data-panel="kitchen"><i class="fa-solid fa-utensils"></i> My Kitchen <span class="count" id="countFood">0</span></button></li>
+            <li><button data-panel="skills"><i class="fa-solid fa-laptop-code"></i> My Services <span class="count" id="countSkill">0</span></button></li>
+            <li><button data-panel="requests"><i class="fa-solid fa-handshake"></i> Investment Connections & Requests <span class="count" id="countReq">0</span></button></li>
+            <li id="adminNavItem" style="display:none;"><button data-panel="admin"><i class="fa-solid fa-shield-halved"></i> Admin</button></li>
+          </ul>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+            <button class="btn btn-outline btn-sm btn-block" id="dashLogout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+          </div>
+        </aside>
+
+        <main class="dash-main">
+          <!-- OVERVIEW -->
+          <div class="dash-panel active" id="panel-overview">
+            <div class="panel-header">
+              <div>
+                <h2 id="welcomeTitle">Welcome</h2>
+                <p>Here's a snapshot of your activity on Pakistan Rise.</p>
+              </div>
+              <a href="index.html#features" class="btn btn-outline btn-sm">Explore features</a>
+            </div>
+            <div class="stat-cards">
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div><div class="stat-value" id="stBiz">0</div><div class="stat-label">Businesses posted</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-store"></i></div><div class="stat-value" id="stProd">0</div><div class="stat-label">Products listed</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div><div class="stat-value" id="stOrd">0</div><div class="stat-label">Orders placed</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div><div class="stat-value" id="stSkill">0</div><div class="stat-label">Services offered</div></div>
+            </div>
+            <div class="table-wrap">
+              <div class="table-head"><h3>Recent Activity</h3><span class="text-muted" style="font-size:.85rem;">Your latest actions</span></div>
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Type</th><th>Details</th><th>Date</th><th>Status</th></tr></thead>
+                  <tbody id="recentActivityBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="dash-panel" id="panel-profile">
+            <div class="panel-header">
+              <div><h2>My Profile</h2><p>Update your personal information and roles.</p></div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 4px 14px rgba(0,0,0,.03);">
+              <div class="inline-alert error" id="profileError"></div>
+              <div class="inline-alert success" id="profileSuccess"></div>
+              <form id="profileForm">
+                <div class="form-grid">
+                  <div class="field"><label for="pName">Full name</label><input type="text" id="pName" required></div>
+                  <div class="field"><label for="pEmail">Email (login)</label><input type="email" id="pEmail" disabled></div>
+                  <div class="field"><label for="pPhone">Phone</label><input type="tel" id="pPhone" placeholder="03xx-xxxxxxx"></div>
+                  <div class="field"><label for="pCity">City</label><input type="text" id="pCity"></div>
+                  <div class="field"><label for="pNeighbourhood">Neighbourhood</label><input type="text" id="pNeighbourhood"></div>
+                  <div class="field"><label for="pPassword">New password (optional)</label><input type="password" id="pPassword" placeholder="Leave blank to keep current"></div>
+                  <div class="field full"><label for="pBio">Bio</label><textarea id="pBio" placeholder="Tell the community a bit about yourself..."></textarea></div>
+                  <div class="field full">
+                    <label>My roles</label>
+                    <div class="role-select">
+                      <label class="role-option"><input type="checkbox" name="pRoles" value="investor"><span><i class="fa-solid fa-hand-holding-dollar"></i> Investor</span></label>
+                      <label class="role-option"><input type="checkbox" name="pRoles" value="entrepreneur"><span><i class="fa-solid fa-lightbulb"></i> Entrepreneur</span></label>
+                      <label class="role-option"><input type="checkbox" name="pRoles" value="seller"><span><i class="fa-solid fa-store"></i> Seller</span></label>
+                      <label class="role-option"><input type="checkbox" name="pRoles" value="cook"><span><i class="fa-solid fa-utensils"></i> Home Cook</span></label>
+                      <label class="role-option"><input type="checkbox" name="pRoles" value="freelancer"><span><i class="fa-solid fa-laptop-code"></i> Freelancer</span></label>
+                      <label class="role-option"><input type="checkbox" name="pRoles" value="buyer"><span><i class="fa-solid fa-bag-shopping"></i> Buyer</span></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions" style="justify-content:flex-start;">
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- BUSINESSES -->
+          <div class="dash-panel" id="panel-businesses">
+            <div class="panel-header">
+              <div><h2>My Businesses</h2><p>Businesses and ideas you've posted in the Investment Centre.</p></div>
+              <a class="btn btn-primary btn-sm" href="investment.html"><i class="fa-solid fa-plus"></i> Post New</a>
+            </div>
+            <div id="myBizList"></div>
+          </div>
+
+          <!-- PRODUCTS -->
+          <div class="dash-panel" id="panel-products">
+            <div class="panel-header">
+              <div><h2>My Products</h2><p>Products you're selling in the Pakistan Marketplace.</p></div>
+              <a class="btn btn-primary btn-sm" href="marketplace.html"><i class="fa-solid fa-plus"></i> Add Product</a>
+            </div>
+            <div id="myProdList"></div>
+          </div>
+
+          <!-- ORDERS -->
+          <div class="dash-panel" id="panel-orders">
+            <div class="panel-header">
+              <div><h2>My Orders & Live Tracking</h2><p>Every order you placed or received stays here with its full status timeline.</p></div>
+              <a class="btn btn-outline btn-sm" href="marketplace.html">Browse Marketplace</a>
+            </div>
+            <div id="myOrdersList"></div>
+          </div>
+
+          <!-- KITCHEN -->
+          <div class="dash-panel" id="panel-kitchen">
+            <div class="panel-header">
+              <div><h2>My Kitchen</h2><p>Manage your home cook profile and food listings.</p></div>
+              <a class="btn btn-primary btn-sm" href="live-kitchen.html"><i class="fa-solid fa-plus"></i> Manage in Live Kitchen</a>
+            </div>
+            <div id="myKitchenWrap"></div>
+          </div>
+
+          <!-- SKILLS -->
+          <div class="dash-panel" id="panel-skills">
+            <div class="panel-header">
+              <div><h2>My Services</h2><p>Services you offer on the Skill Exchange.</p></div>
+              <a class="btn btn-primary btn-sm" href="skills.html"><i class="fa-solid fa-plus"></i> Offer Service</a>
+            </div>
+            <div id="mySkillsList"></div>
+          </div>
+
+          <!-- REQUESTS -->
+          <div class="dash-panel" id="panel-requests">
+            <div class="panel-header">
+              <div><h2>Investment Connections & Requests</h2><p>Trace every investment interest you sent or received, plus service and food requests.</p></div>
+            </div>
+            <div id="myRequestsWrap"></div>
+          </div>
+
+          <!-- ADMIN -->
+          <div class="dash-panel" id="panel-admin">
+            <div class="panel-header">
+              <div><h2>Admin Panel</h2><p>Manage users, listings, and platform messages.</p></div>
+            </div>
+            <div class="stat-cards" style="margin-bottom:24px;">
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div class="stat-value" id="adUsers">0</div><div class="stat-label">Users</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div><div class="stat-value" id="adListings">0</div><div class="stat-label">Total listings</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div><div class="stat-value" id="adOrders">0</div><div class="stat-label">Orders</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-envelope"></i></div><div class="stat-value" id="adMsgs">0</div><div class="stat-label">Messages</div></div>
+            </div>
+            <div class="table-wrap" style="margin-bottom:22px;">
+              <div class="table-head"><h3>Users</h3></div>
+              <div class="table-responsive"><table><thead><tr><th>Name</th><th>Email</th><th>Roles</th><th>City</th><th>Action</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div>
+            </div>
+            <div class="table-wrap" style="margin-bottom:22px;">
+              <div class="table-head"><h3>Contact Messages</h3></div>
+              <div class="table-responsive"><table><thead><tr><th>Date</th><th>From</th><th>Subject</th><th>Message</th><th>Status</th></tr></thead><tbody id="adminMsgsBody"></tbody></table></div>
+            </div>
+            <div class="table-wrap">
+              <div class="table-head"><h3>Recent Listings (manage)</h3></div>
+              <div class="table-responsive"><table><thead><tr><th>Type</th><th>Title</th><th>Owner</th><th>Action</th></tr></thead><tbody id="adminListingsBody"></tbody></table></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

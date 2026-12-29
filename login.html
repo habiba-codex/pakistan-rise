@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in | Pakistan Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <a class="brand" href="index.html">
+        <div class="brand-mark"><span>PR</span></div>
+        <div>
+          <div class="brand-name">Pakistan <span>Rise</span></div>
+          <span class="brand-tag">Together we rise</span>
+        </div>
+      </a>
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Log in to continue building a stronger Pakistan.</p>
+
+      <div class="inline-alert error" id="loginError"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Log in</button>
+      </form>
+        </div>
+
+      <p class="auth-alt">Don't have an account? <a href="signup.html">Create one</a></p>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('pr:ready', function(){
+      const form = document.getElementById('loginForm');
+      const err = document.getElementById('loginError');
+      if (PR.currentUser()) { window.location.href = 'dashboard.html'; return; }
+      const params = new URLSearchParams(location.search);
+      const next = params.get('next');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        err.className = 'inline-alert error';
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const btn = form.querySelector('button[type="submit"]');
+        const res = await UI.handleAsync(btn, () => PR.login(email, password));
+        if(!res.ok){ err.textContent = res.error; err.classList.add('show'); return; }
+        UI.showToast('Welcome back!', `Logged in as ${res.user.name}.`);
+        const dest = next && /^[a-zA-Z0-9._-]+(\?[a-zA-Z0-9=&._-]*)?$/.test(next) ? next : 'dashboard.html';
+        setTimeout(()=>{ window.location.href = dest; }, 400);
+      });
+    });
+  </script>
+</body>
+</html>

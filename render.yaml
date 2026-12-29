@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: pakistan-rise
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DISABLE_SEED
+        value: "1"
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: ALLOWED_ORIGINS
+        value: http://127.0.0.1:5000,http://localhost:5000

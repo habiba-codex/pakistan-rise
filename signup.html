@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | Pakistan Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="auth-wrap">
+    <div class="auth-card" style="max-width:640px;">
+      <a class="brand" href="index.html">
+        <div class="brand-mark"><span>PR</span></div>
+        <div>
+          <div class="brand-name">Pakistan <span>Rise</span></div>
+          <span class="brand-tag">Together we rise</span>
+        </div>
+      </a>
+      <h1>Join Pakistan Rise</h1>
+      <p class="auth-sub">Create your account and become part of a stronger Pakistan.</p>
+
+      <div class="inline-alert error" id="signupError"></div>
+
+      <form id="signupForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="suName">Full name *</label>
+            <input type="text" id="suName" required placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="suEmail">Email address *</label>
+            <input type="email" id="suEmail" required placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="suPhone">Phone number</label>
+            <input type="tel" id="suPhone" placeholder="03xx-xxxxxxx" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="suCity">City</label>
+            <input type="text" id="suCity" placeholder="e.g., Lahore">
+          </div>
+          <div class="field">
+            <label for="suNeighbourhood">Neighbourhood (for Live Kitchen)</label>
+            <input type="text" id="suNeighbourhood" placeholder="e.g., Johar Town">
+          </div>
+          <div class="field">
+            <label for="suPassword">Password *</label>
+            <input type="password" id="suPassword" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="suPassword2">Confirm password *</label>
+            <input type="password" id="suPassword2" required minlength="6" placeholder="Re-enter password" autocomplete="new-password">
+          </div>
+          <div class="field full">
+            <label>I want to join as (select all that apply)</label>
+            <div class="role-select">
+              <label class="role-option"><input type="checkbox" name="roles" value="investor"><span><i class="fa-solid fa-hand-holding-dollar"></i> Investor</span></label>
+              <label class="role-option"><input type="checkbox" name="roles" value="entrepreneur"><span><i class="fa-solid fa-lightbulb"></i> Entrepreneur / Business Owner</span></label>
+              <label class="role-option"><input type="checkbox" name="roles" value="seller"><span><i class="fa-solid fa-store"></i> Marketplace Seller</span></label>
+              <label class="role-option"><input type="checkbox" name="roles" value="cook"><span><i class="fa-solid fa-utensils"></i> Home Cook</span></label>
+              <label class="role-option"><input type="checkbox" name="roles" value="freelancer"><span><i class="fa-solid fa-laptop-code"></i> Skill Seller / Freelancer</span></label>
+              <label class="role-option"><input type="checkbox" name="roles" value="buyer"><span><i class="fa-solid fa-bag-shopping"></i> Customer / Buyer</span></label>
+            </div>
+            <div class="field-hint">You can always participate in other sections later.</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px;">Create Account</button>
+      </form>
+
+      <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('pr:ready', function(){
+      if (PR.currentUser()) { window.location.href = 'dashboard.html'; return; }
+      const form = document.getElementById('signupForm');
+      const err = document.getElementById('signupError');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        err.className = 'inline-alert error';
+        const name = document.getElementById('suName').value.trim();
+        const email = document.getElementById('suEmail').value.trim();
+        const phone = document.getElementById('suPhone').value.trim();
+        const city = document.getElementById('suCity').value.trim();
+        const neighbourhood = document.getElementById('suNeighbourhood').value.trim();
+        const password = document.getElementById('suPassword').value;
+        const password2 = document.getElementById('suPassword2').value;
+        const roles = Array.from(document.querySelectorAll('input[name="roles"]:checked')).map(i=>i.value);
+        if(!name || !email || !password){ err.textContent = 'Please fill in all required fields.'; err.classList.add('show'); return; }
+        if(password.length < 6){ err.textContent = 'Password must be at least 6 characters.'; err.classList.add('show'); return; }
+        if(password !== password2){ err.textContent = 'Passwords do not match.'; err.classList.add('show'); return; }
+        const btn = form.querySelector('button[type="submit"]');
+        const res = await UI.handleAsync(btn, () => PR.register({name,email,phone,city,neighbourhood,password,roles: roles.length?roles:['buyer']}));
+        if(!res.ok){ err.textContent = res.error; err.classList.add('show'); return; }
+        UI.showToast('Account created', `Welcome to Pakistan Rise, ${res.user.name.split(' ')[0]}!`);
+        setTimeout(()=>{ window.location.href = 'dashboard.html'; }, 500);
+      });
+    });
+  </script>
+</body>
+</html>
