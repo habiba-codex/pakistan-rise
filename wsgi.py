@@ -20,4 +20,9 @@ if os.path.exists(env_path):
             if k and k not in os.environ:
                 os.environ[k] = v
 
-from backend.app import app as application
+from backend.app import app as application, init_db, ensure_initial_admin
+
+# WSGI hosts import this module instead of running __main__, so initialize
+# the SQLite schema and optional first admin here.
+init_db()
+ensure_initial_admin()
