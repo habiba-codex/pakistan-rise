@@ -7,7 +7,10 @@ import time
 from datetime import datetime, timezone
 from functools import wraps
 from flask import Flask, request, jsonify, send_from_directory, g, abort
-from flask_cors import CORS
+try:
+    from flask_cors import CORS
+except ImportError:
+    CORS = None  # Same-origin deployments do not need Flask-Cors.
 from werkzeug.security import generate_password_hash, check_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +42,8 @@ PORT = int(os.environ.get('PORT', PORT))
 
 app = Flask(__name__, static_folder=None)
 ALLOWED_ORIGINS = [o.strip() for o in os.environ.get('ALLOWED_ORIGINS', 'http://127.0.0.1:5000,http://localhost:5000').split(',') if o.strip()]
-CORS(app, supports_credentials=True, origins=ALLOWED_ORIGINS or ['http://127.0.0.1:5000'])
+if CORS is not None:
+    CORS(app, supports_credentials=True, origins=ALLOWED_ORIGINS or ['http://127.0.0.1:5000'])
 
 LOGIN_ATTEMPTS = {}
 
