@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local database (created automatically on first run)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backend/pakistan_rise.db
+
+# Secrets / local environment
+.env
+.env.local
+*.pem
+*.key
+
+# Logs / OS / editor
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
