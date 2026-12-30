@@ -215,9 +215,17 @@
     const all = dash.trackingOrders || [...(dash.myOrders||[]), ...(dash.incomingOrders||[])];
     const placed = all.filter(o=>o.role!=='seller' && o.role!=='admin');
     const received = all.filter(o=>o.role==='seller');
-    if(!all.length){ wrap.innerHTML = emptyBlock('fa-bag-shopping','No orders yet','Once you place an order or receive one as a seller, its full tracking timeline will appear here ? nothing disappears.','marketplace.html','Browse Marketplace'); return; }
+    if(!all.length){ wrap.innerHTML = emptyBlock('fa-bag-shopping','No orders yet','Once you place an order or receive one as a seller, its full tracking timeline will appear here - nothing disappears.','marketplace.html','Browse Marketplace'); return; }
+    const activePlaced = placed.filter(o=>!['delivered','cancelled'].includes(o.status)).length;
+    const delivered = placed.filter(o=>o.status==='delivered').length;
+    const summary = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px;">
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;"><div style="font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Total Orders Placed</div><div style="font-size:1.8rem;font-weight:800;color:var(--green-dark);margin-top:4px;">${placed.length}</div></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;"><div style="font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Active / In Progress</div><div style="font-size:1.8rem;font-weight:800;color:#b9770e;margin-top:4px;">${activePlaced}</div></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;"><div style="font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Delivered</div><div style="font-size:1.8rem;font-weight:800;color:#1e8449;margin-top:4px;">${delivered}</div></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;"><div style="font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Orders Received (Seller)</div><div style="font-size:1.8rem;font-weight:800;color:var(--green-dark);margin-top:4px;">${received.length}</div></div>
+    </div>`;
     const group = (title, list, note) => `<div class="table-wrap" style="margin-bottom:22px;"><div class="table-head"><h3>${title}</h3><span class="text-muted" style="font-size:.85rem;">${list.length} order(s) ${note||''}</span></div>${list.length?list.map(o=>orderCard(o,o.role||'buyer')).join(''):`<div class="empty-state" style="padding:26px;"><p style="margin:0;">${note||'None yet.'}</p></div>`}</div>`;
-    wrap.innerHTML = group('Orders I Placed & Live Tracking', placed, 'Persistent history with status timeline') + group('Orders I Received (Seller)', received, 'Update fulfilment status as you prepare and dispatch');
+    wrap.innerHTML = summary + group('Orders I Placed & Live Tracking', placed, 'Persistent history with status timeline') + group('Orders I Received (Seller)', received, 'Update fulfilment status as you prepare and dispatch');
     wrap.querySelectorAll('[data-ord-status]').forEach(btn=>btn.addEventListener('click', async ()=>{
       if(btn.dataset.status==='cancelled' && !confirm('Cancel this order?')) return;
       try {
