@@ -130,7 +130,7 @@
       </div>
       <div class="container footer-bottom">
         <div>&copy; ${new Date().getFullYear()} Pakistan Rise. Built for the people of Pakistan.</div>
-        <div>Inspired by the vision of Quaid-e-Azam Muhammad Ali Jinnah. <a href="about.html">Read our vision</a></div>
+        <div>Developer: <strong>Habiba Yousaf</strong> &middot; Inspired by the vision of Quaid-e-Azam Muhammad Ali Jinnah. <a href="about.html">Read our vision</a></div>
       </div>
     `;
   }
