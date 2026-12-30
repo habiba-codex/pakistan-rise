@@ -421,6 +421,8 @@ def seed_db():
     mk_user('u_sell1','Hassan Malik','hassan@example.com','RiseUser@2026','seller',['seller'],'Sialkot','Model Town','Maker of premium leather goods from Sialkot.','0301-9988776')
     mk_user('u_cook1','Ayesha Begum','ayesha@example.com','RiseUser@2026','cook',['cook'],'Lahore','Johar Town','Home cook sharing authentic Lahori flavours with love.','0322-5566778')
     mk_user('u_cook2','Bilal Hussain','bilal@example.com','RiseUser@2026','cook',['cook'],'Karachi','Gulshan-e-Iqbal','Passionate about Karachi biryani and home-style BBQ.','0312-3344556')
+    mk_user('u_cook3','Sana Malik','sana@example.com','RiseUser@2026','cook',['cook'],'Islamabad','G-10','Home cook making fresh daily meals and snacks.','0331-2223344')
+    mk_user('u_cook4','Hira Khan','hira@example.com','RiseUser@2026','cook',['cook'],'Rawalpindi','Saddar','Home cook specializing in snacks and homestyle food.','0342-7788990')
     mk_user('u_skill1','Zainab Tariq','zainab@example.com','RiseUser@2026','freelancer',['freelancer'],'Islamabad','G-11','Graphic designer helping Pakistani brands look world-class.','0334-6677889')
     mk_user('u_skill2','Ali Hamza','ali@example.com','RiseUser@2026','freelancer',['freelancer'],'Peshawar','University Town','Full-stack web developer building for local businesses.','0309-4455667')
 
@@ -451,7 +453,7 @@ def seed_db():
         ('p3','u_sell1','Hassan Malik','Classic Leather Shoes','Footwear','Lahore',4200,'/assets/images/product-peshawari-chappal.jpg','Comfortable classic leather shoes with a clean, polished look.',18,4.7,52,'2026-03-12'),
         ('p4','u_ent1','Fatima Noor','Embroidered Traditional Dress','Clothing','Multan',5200,'/assets/images/product-embroidered-lawn-kurta.jpg','Elegant embroidered traditional dress for festive and family occasions.',30,4.6,21,'2026-03-18'),
         ('p5','u_sell1','Hassan Malik','Sialkot Sports Football','Sports','Sialkot',2600,'/assets/images/product-sialkot-football.jpg','High-quality hand-stitched football from Sialkot.',40,4.9,67,'2026-03-20'),
-        ('p6','u_ent1','Fatima Noor','Traditional Woven Shawl','Clothing','Sindh',2800,'/assets/images/product-ajrak-shawl.jpg','Traditional woven shawl with rich colors and handmade feel.',20,4.8,29,'2026-04-01'),
+        ('p6','u_ent1','Fatima Noor','Traditional Woven Jacket','Clothing','Sindh',4500,'/assets/images/product-ajrak-shawl.jpg','Traditional woven jacket with a classic handmade look.',20,4.8,29,'2026-04-01'),
         ('p7','u_sell1','Hassan Malik','Brown Leather Handbag','Bags','Sialkot',5600,'/assets/images/product-leather-handbag.jpg','Stylish leather handbag with enough space for daily essentials.',15,4.7,14,'2026-04-05'),
         ('p8','u_ent1','Fatima Noor','Decorative Table Lamp','Home Decor','Karachi',4800,'/assets/images/product-brass-table-lamp.jpg','Warm decorative table lamp for bedroom or living room.',10,4.5,9,'2026-04-07'),
         ('p9','u_sell1','Hassan Malik','Handmade Ceramic Decor Piece','Home Decor','Chiniot',1900,'/assets/images/product-wooden-serving-tray.jpg','Handmade ceramic decor piece for shelf or table display.',22,4.6,11,'2026-04-09'),
@@ -472,8 +474,8 @@ def seed_db():
     cooks = [
         ('c1','u_cook1','Ayesha Begum',"Ayesha's Lahori Kitchen",'Lahore','Johar Town','Johar Town, Lahore','Home-cooked Lahori meals made fresh daily.','/assets/images/food-chicken-karahi.jpg',4.9,48,'Pickup available from Johar Town (details shared after order confirmation).','Delivery within Johar Town & nearby areas.', json.dumps(['Biryani','Karahi','Homestyle']), now_iso()),
         ('c2','u_cook2','Bilal Hussain',"Bilal's Karachi Bites",'Karachi','Gulshan-e-Iqbal','Gulshan-e-Iqbal, Karachi','Fresh homemade Karachi-style food and BBQ.','/assets/images/food-beef-biryani.jpg',4.7,36,'Pickup available from Gulshan-e-Iqbal (details shared after order).','Delivery in Gulshan, FB Area & nearby.', json.dumps(['BBQ','Biryani','Snacks']), now_iso()),
-        ('c3','u_cook1','Ayesha Begum',"Sana's Home Kitchen",'Islamabad','G-10','G-10, Islamabad','Simple, fresh homemade meals for students and families.','/assets/images/food-daal-chawal.jpg',4.8,12,'Pickup available from G-10 (details shared after order confirmation).','Delivery in G-10 and nearby sectors.', json.dumps(['Homestyle','Breakfast','Snacks']), now_iso()),
-        ('c4','u_cook2','Bilal Hussain',"Hira's Kitchen",'Rawalpindi','Saddar','Saddar, Rawalpindi','Homemade snacks, rolls, and daily meals.','/assets/images/food-crispy-samosa.jpg',4.6,9,'Pickup available from Saddar (details shared after order).','Delivery in Saddar and nearby areas.', json.dumps(['Snacks','Rolls','Homestyle']), now_iso())
+        ('c3','u_cook3','Sana Malik',"Sana's Home Kitchen",'Islamabad','G-10','G-10, Islamabad','Simple, fresh homemade meals for students and families.','/assets/images/food-daal-chawal.jpg',4.8,12,'Pickup available from G-10 (details shared after order confirmation).','Delivery in G-10 and nearby sectors.', json.dumps(['Homestyle','Breakfast','Snacks']), now_iso()),
+        ('c4','u_cook4','Hira Khan',"Hira's Kitchen",'Rawalpindi','Saddar','Saddar, Rawalpindi','Homemade snacks, rolls, and daily meals.','/assets/images/food-crispy-samosa.jpg',4.6,9,'Pickup available from Saddar (details shared after order).','Delivery in Saddar and nearby areas.', json.dumps(['Snacks','Rolls','Homestyle']), now_iso())
     ]
     cur.executemany('''INSERT INTO cooks (id,user_id,name,kitchen_name,city,neighbourhood,area,bio,image,rating,reviews_count,pickup,delivery,specialties,created_at)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', cooks)
@@ -489,7 +491,7 @@ def seed_db():
         ('f8','c2','Bilal Hussain',"Bilal's Karachi Bites",'Grilled Chicken Platter','BBQ',950,'/assets/images/food-grilled-chicken-platter.jpg','Grilled chicken platter with naan, salad, and chutney.','2 people',1,'Gulshan-e-Iqbal, Karachi',now_iso()),
         ('f9','c1','Ayesha Begum',"Ayesha's Lahori Kitchen",'Crispy Samosa (6 pcs)','Snacks',280,'/assets/images/food-crispy-samosa.jpg','Fresh crispy samosas with chutney.','2 people',1,'Johar Town, Lahore',now_iso()),
         ('f10','c2','Bilal Hussain',"Bilal's Karachi Bites",'Mango Lassi','Drinks',220,'/assets/images/food-mango-lassi.jpg','Chilled mango lassi made fresh.','1 glass',1,'Gulshan-e-Iqbal, Karachi',now_iso()),
-        ('f11','c1','Ayesha Begum',"Ayesha's Lahori Kitchen",'Special Dessert Cup','Dessert',250,'/assets/images/food-sweet-dessert.jpg','Sweet dessert cup, freshly prepared.','1 person',1,'Johar Town, Lahore',now_iso()),
+        ('f11','c1','Ayesha Begum',"Ayesha's Lahori Kitchen",'Sweet Dessert Slice','Dessert',300,'/assets/images/food-sweet-dessert.jpg','Fresh sweet dessert slice, perfect after a meal.','1 person',1,'Johar Town, Lahore',now_iso()),
         ('f12','c2','Bilal Hussain',"Bilal's Karachi Bites",'Chicken Chapati Roll','Snacks',350,'/assets/images/food-chapati-roll.jpg','Chicken roll with fresh chutney and salad.','1 person',1,'Gulshan-e-Iqbal, Karachi',now_iso())
     ]
     cur.executemany('''INSERT INTO food_items (id,cook_id,cook_name,kitchen_name,name,category,price,image,description,serves,available,area,created_at)
