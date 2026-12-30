@@ -119,12 +119,12 @@ input,select,textarea{font:inherit}
 .empower-list p{margin:0;color:var(--muted);font-size:.92rem}
 
 /* MISSION BAND */
-.mission-band{background:linear-gradient(135deg,#c9a24a 0%,#e3c86f 45%,#b98a2f 100%);border-top:1px solid #b58a2f;border-bottom:1px solid #b58a2f}
+.mission-band{background:#ffffff;border-top:1px solid #dbe7e1;border-bottom:1px solid #dbe7e1}
 .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
 .mission-item{padding:20px}
-.mission-item .m-icon{width:62px;height:62px;margin:0 auto 16px;border-radius:14px;background:rgba(255,255,255,.28);border:1px solid rgba(90,60,10,.18);color:#3f2d08;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 16px rgba(60,40,5,.12)}
-.mission-item h3{font-family:'Playfair Display',Georgia,serif;color:#2f2308;margin:0 0 8px;font-size:1.35rem}
-.mission-item p{margin:0;color:#3f3318;font-size:.94rem}
+.mission-item .m-icon{width:62px;height:62px;margin:0 auto 16px;border-radius:14px;background:#f6fbf8;border:2px solid #1f7a54;color:#1f7a54;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 14px rgba(10,61,46,.06)}
+.mission-item h3{font-family:'Playfair Display',Georgia,serif;color:var(--green-dark);margin:0 0 8px;font-size:1.35rem}
+.mission-item p{margin:0;color:var(--muted);font-size:.94rem}
 
 /* CTA */
 .cta-band{padding:80px 0;background:
