@@ -121,7 +121,7 @@ input,select,textarea{font:inherit}
 /* MISSION BAND */
 .mission-band{background:#ffffff;border-top:1px solid #dbe7e1;border-bottom:1px solid #dbe7e1}
 .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
-.mission-item{padding:20px}
+.mission-item{padding:28px 20px;background:#ffffff;border:2px solid #1f7a54;border-radius:14px;box-shadow:0 6px 18px rgba(10,61,46,.05)}
 .mission-item .m-icon{width:62px;height:62px;margin:0 auto 16px;border-radius:14px;background:#f6fbf8;border:2px solid #1f7a54;color:#1f7a54;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 14px rgba(10,61,46,.06)}
 .mission-item h3{font-family:'Playfair Display',Georgia,serif;color:var(--green-dark);margin:0 0 8px;font-size:1.35rem}
 .mission-item p{margin:0;color:var(--muted);font-size:.94rem}
