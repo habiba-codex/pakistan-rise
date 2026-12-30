@@ -1,86 +1,89 @@
 # Pakistan Rise
 
-Together We Grow. Together We Rise.
-
-Pakistan Rise is a website for Pakistanis to do real business with each other: find investment, buy local products, order home-cooked food, and hire or offer skills. It runs on Python Flask with a SQLite database.
+Pakistan Rise is a website where people in Pakistan can connect for business and daily needs in one place. It has four main parts: investment listings, a local marketplace, home-cooked food ordering, and a skill/service section.
 
 Live site: https://habibacodex7.pythonanywhere.com
-Source: https://github.com/habiba-codex/pakistan-rise
+Source code: https://github.com/habiba-codex/pakistan-rise
 
-## Run it locally
+## What the website includes
+
+- **Investment Centre** - business owners can post their business/idea, and investors can show interest. Each interest request is saved with status and timeline.
+- **Marketplace** - local products can be listed and ordered. Orders are saved with order tracking and status updates.
+- **Live Kitchen** - home cooks can list food items, and customers can place food orders.
+- **Skill Exchange** - people can offer services and receive service requests.
+- **Dashboard** - users can see their listings, orders, order tracking, and investment connections in one place.
+- **Admin account** - admin can view users, listings, and contact messages.
+
+## Tech used
+
+- Frontend: HTML, CSS, JavaScript
+- Backend: Python Flask
+- Database: SQLite (`backend/pakistan_rise.db`)
+
+## Run locally
 
 You need Python 3.10 or newer.
 
-```
+```bash
 pip install -r requirements.txt
 python backend/app.py
 ```
 
-Then open http://127.0.0.1:5000 in your browser. Open it through this address, not by double-clicking the HTML files — the pages call the Flask API.
+Then open: http://127.0.0.1:5000
 
-On the first run, `backend/pakistan_rise.db` is created automatically with a few sample listings and accounts so you can try everything:
+Open it through this address (not by double-clicking HTML files), because the pages use the Flask API.
 
-- Admin: `admin@pakistanrise.pk` / `RiseAdmin@2026`
-- Other accounts: `ahmed@example.com`, `fatima@example.com`, `hassan@example.com`, `ayesha@example.com`, `zainab@example.com` / `RiseUser@2026`
+## Demo data
 
-To start with an empty database instead (no sample data), delete `backend/pakistan_rise.db` and run with `DISABLE_SEED=1`. You can create the first admin through `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD`:
+On first run, the app creates `backend/pakistan_rise.db` and adds sample listings/accounts so the website is not empty.
 
-```
-$env:DISABLE_SEED = "1"
-$env:INITIAL_ADMIN_EMAIL = "you@example.com"
-$env:INITIAL_ADMIN_PASSWORD = "choose-a-strong-password"
-python backend/app.py
-```
+Sample admin login:
+- `admin@pakistanrise.pk` / `RiseAdmin@2026`
 
-Change or remove the sample accounts before putting the site online.
+Sample user accounts (password: `RiseUser@2026`):
+- `ahmed@example.com`
+- `fatima@example.com`
+- `hassan@example.com`
+- `ayesha@example.com`
+- `zainab@example.com`
 
-## What is in the database
+To start with an empty database, delete `backend/pakistan_rise.db` and run with `DISABLE_SEED=1`. You can also set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` to create the first admin.
 
-`backend/pakistan_rise.db` is a real SQLite file. Everything is stored there:
+## Database
 
-users, sessions, businesses, investment_interests, interest_events, products, cart_items, orders, order_items, order_events, reviews, cooks, food_items, food_orders, skills, skill_requests, contact_messages.
+The SQLite database stores users, sessions, businesses, investment interests, products, cart items, orders, order tracking events, food listings, food orders, skills, skill requests, reviews, and contact messages.
 
-The database file is in `.gitignore`, so no user data or password hashes go to GitHub. It is created again on first run.
+The `.db` file is ignored by Git, so local data is not uploaded to GitHub.
 
-## API keys
+## Environment variables
 
-No paid API key is needed. Orders are paid on delivery (Cash on Delivery) or through Bank Transfer, so there is no payment gateway key to set up.
+See `.env.example`.
 
-Settings are read from environment variables (see `.env.example`):
+- `SECRET_KEY` - app secret (set a fixed value in production)
+- `DATABASE_PATH` - SQLite file path
+- `PORT` - default 5000
+- `FLASK_DEBUG` - `1` for local debugging
+- `ALLOWED_ORIGINS` - allowed frontend origins
+- `DISABLE_SEED` - `1` to start without sample data
+- `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` - first admin for a clean database
 
-- `SECRET_KEY` — signing secret; a random one is generated if you do not set it. Set a fixed one for production.
-- `DATABASE_PATH` — location of the SQLite file, default `backend/pakistan_rise.db`.
-- `PORT` — default `5000`.
-- `FLASK_DEBUG` — set `1` for local debugging, `0` otherwise.
-- `ALLOWED_ORIGINS` — origins allowed by CORS.
-- `DISABLE_SEED` — set `1` for an empty database.
-- `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD` — create the first admin when `DISABLE_SEED=1`.
-- `ALLOW_DEMO_RESET` — disabled by default; set `1` only if you want the admin reset endpoint.
-- `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` — optional, not used by the current checkout.
+No paid API key is required for the main website features. Checkout uses Cash on Delivery / Bank Transfer.
 
 ## Order and investment tracking
 
-After placing an order, a confirmation banner links to `dashboard.html?panel=orders`, where every order stays with its items, total, payment method, status steps, and activity timeline. Sellers update the status from their dashboard.
+- When a customer places an order, it is saved in the database and shown in the dashboard with status and timeline.
+- When an investor sends interest to a business owner, it is saved and shown in the dashboard. The business owner can review/accept/decline, and the investor can see the updated status.
 
-After expressing investment interest, a banner links to `dashboard.html?panel=requests`, where every connection stays with the business, owner, amount, message, status, and timeline. Business owners can review, accept, or decline; investors can withdraw a pending interest.
+## Project files
 
-## Files
+- `backend/app.py` - Flask app, API routes, database setup
+- `js/` - frontend JavaScript
+- `*.html` - website pages
+- `css/styles.css` - styles
+- `assets/images/` - images used by the site
+- `wsgi.py` - WSGI entry point for hosting
+- `render.yaml` - Render config (optional)
 
-- `backend/app.py` — Flask API, SQLite tables, first-run data, static file serving
-- `js/data.js` — API client
-- `js/app.js` — navigation, footer, login state, modals
-- `js/dashboard.js`, `js/marketplace.js`, `js/investment.js`, `js/kitchen.js`, `js/skills.js` — page logic
-- `*.html` — pages
-- `css/styles.css` — styles
-- `assets/images/` — local images used by listings and pages
-- `requirements.txt`, `.env.example`, `.gitignore`, `wsgi.py`, `render.yaml`
+## Developer
 
-Passwords are hashed, sessions expire, and cook home addresses are not shown publicly.
-
-## Live deploy
-
-The live site runs on PythonAnywhere (Beginner plan) using `wsgi.py` as the WSGI entry point. The WSGI file loads `.env`, creates the SQLite tables on startup, and creates the first admin from `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` when `DISABLE_SEED=1`. Free Beginner web apps expire after one month and are renewed from the PythonAnywhere Web tab.
-
-`render.yaml` is also included if you want to deploy the same Flask app on Render. On Render's free plan the filesystem is ephemeral, so the SQLite database resets on restart; attach a persistent disk and set `DATABASE_PATH` inside it for permanent data.
-
-Quotes from Quaid-e-Azam on the site are taken from recorded speeches and given with their context.
+Habiba Yousaf
